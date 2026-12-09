@@ -74,4 +74,5 @@ for package in backend frontend; do
   run_step "$package audit (high and critical)" npm --prefix "$ROOT/$package" audit --audit-level=high --json
 done
 
+run_step 'design token check' node "$ROOT/scripts/check-tokens.js"
 run_step 'working-tree secret scan (gitleaks)' node "$ROOT/scripts/scan-working-tree.js"
