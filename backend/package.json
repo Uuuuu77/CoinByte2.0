@@ -14,7 +14,7 @@
   "author": "",
   "license": "ISC",
   "engines": {
-    "node": "26.x"
+    "node": "24.x"
   },
   "dependencies": {
     "axios": "^1.7.2",
