@@ -9,13 +9,13 @@
 
 .banner .split-text {
   flex: 1;
-  min-width: 300px;
+  min-width: min(300px, 100%);
   list-style: none; /* Remove list style */
 }
 
 .banner .split-image {
   flex: 1;
-  min-width: 300px;
+  min-width: min(300px, 100%);
   text-align: center;
 }
 
