@@ -4,11 +4,13 @@ import DepositForm from '../components/Wallet/DepositForm';
 import WithdrawForm from '../components/Wallet/WithdrawForm';
 import TransferForm from '../components/Wallet/TransferForm';
 import ColdStorageForm from '../components/Wallet/ColdStorageForm';
+import DemoNotice from '../components/Common/DemoNotice';
 import '../styles/WalletPage.css';
 
 const WalletPage = () => {
   return (
     <div className="wallet-page">
+      <DemoNotice />
       <div className="wallet-overview-section">
         <WalletOverview />
       </div>

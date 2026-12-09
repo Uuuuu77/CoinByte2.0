@@ -1,0 +1,21 @@
+/* DemoNotice.css */
+
+.demo-notice {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 16px;
+  border: 1px solid var(--input-border-color);
+  border-radius: 8px;
+  background-color: var(--card-bg-color);
+  color: var(--text-primary);
+}
+
+.demo-notice p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.demo-notice-label {
+  color: var(--link-color);
+  margin-right: 4px;
+}

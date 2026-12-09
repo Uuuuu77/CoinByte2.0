@@ -5,31 +5,6 @@
   animation: fadeIn 1s ease-in;
 }
 
-.header-container {
-  margin-top: 0;
-  padding-top: 1rem;
-}
-
-.navigation-buttons {
-  display: flex;
-  justify-content: center;
-  gap: 1rem;
-  margin-top: 2rem;
-}
-
-.nav-link {
-  padding: 0.75rem 1.25rem;
-  background-color: var(--main-link-color);
-  color: var(--main-bg-color);
-  border-radius: 5px;
-  text-decoration: none;
-  transition: transform 0.2s;
-}
-
-.nav-link:hover {
-  transform: scale(1.05);
-}
-
 .features-section,
 .how-it-works-section,
 .benefits-section,
@@ -90,6 +65,10 @@
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }

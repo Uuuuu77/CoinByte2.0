@@ -14,13 +14,14 @@ cp "$ROOT/package.json" "$TEMP/package.json"
 cp "$ROOT/backend/package.json" "$TEMP/backend/package.json"
 cp "$ROOT/frontend/package.json" "$TEMP/frontend/package.json"
 cp "$ROOT/.github/workflows/ci.yml" "$TEMP/.github/workflows/ci.yml"
-cat > "$TEMP/bin/node" <<'SH'
+PINNED_VERSION="v$(tr -d '[:space:]' < "$ROOT/.nvmrc").0.0"
+cat > "$TEMP/bin/node" <<SH
 #!/usr/bin/env sh
-if [ "${1:-}" = "-v" ]; then
-  printf 'v26.0.0\n'
+if [ "\${1:-}" = "-v" ]; then
+  printf '%s\n' '$PINNED_VERSION'
   exit 0
 fi
-exec "$REAL_NODE" "$@"
+exec "$REAL_NODE" "\$@"
 SH
 cat > "$TEMP/bin/npm" <<'SH'
 #!/usr/bin/env sh

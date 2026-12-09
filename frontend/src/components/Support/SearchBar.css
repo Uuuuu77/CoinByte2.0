@@ -12,7 +12,8 @@
 }
 
 .search-bar input {
-  width: 300px;
+  width: min(300px, 100%);
+  min-width: 0;
   padding: 10px;
   border: 1px solid #ddd;
   border-radius: 5px;
