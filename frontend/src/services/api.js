@@ -1,9 +1,9 @@
 // api.js
-import axios from 'axios';
-import { postsMock } from './mock/postsMock';
-import { commentsMock } from './mock/commentsMock';
+import axios from "axios";
+import { postsMock } from "./mock/postsMock";
+import { commentsMock } from "./mock/commentsMock";
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "/api";
 
 /**
  * Fetches the activity feed data from the server.
@@ -14,7 +14,7 @@ export const fetchActivities = async () => {
     const response = await axios.get(`${API_BASE_URL}/activity-logs`);
     return response.data;
   } catch (error) {
-    console.error('Error fetching activities:', error);
+    console.error("Error fetching activities:", error);
     throw error;
   }
 };
@@ -28,7 +28,7 @@ export const fetchMarketData = async () => {
     const response = await axios.get(`${API_BASE_URL}/trade/market-data`);
     return response.data;
   } catch (error) {
-    console.error('Error fetching market data:', error);
+    console.error("Error fetching market data:", error);
     throw error;
   }
 };
@@ -42,7 +42,7 @@ export const fetchNews = async () => {
     const response = await axios.get(`${API_BASE_URL}/news`);
     return response.data;
   } catch (error) {
-    console.error('Error fetching news:', error);
+    console.error("Error fetching news:", error);
     throw error;
   }
 };
@@ -56,7 +56,7 @@ export const fetchPortfolio = async () => {
     const response = await axios.get(`${API_BASE_URL}/wallet/portfolio`);
     return response.data;
   } catch (error) {
-    console.error('Error fetching portfolio data:', error);
+    console.error("Error fetching portfolio data:", error);
     throw error;
   }
 };
@@ -67,10 +67,12 @@ export const fetchPortfolio = async () => {
  */
 export const fetchRecentTransactions = async () => {
   try {
-    const response = await axios.get(`${API_BASE_URL}/wallet/recent-transactions`);
+    const response = await axios.get(
+      `${API_BASE_URL}/wallet/recent-transactions`,
+    );
     return response.data;
   } catch (error) {
-    console.error('Error fetching recent transactions:', error);
+    console.error("Error fetching recent transactions:", error);
     throw error;
   }
 };
@@ -84,7 +86,7 @@ export const fetchPerformanceChartData = async () => {
     const response = await axios.get(`${API_BASE_URL}/trade/performance-chart`);
     return response.data;
   } catch (error) {
-    console.error('Error fetching performance chart data:', error);
+    console.error("Error fetching performance chart data:", error);
     throw error;
   }
 };
@@ -98,7 +100,7 @@ export const fetchUserData = async () => {
     const response = await axios.get(`${API_BASE_URL}/user/profile`);
     return response.data;
   } catch (error) {
-    console.error('Error fetching user data:', error);
+    console.error("Error fetching user data:", error);
     throw error;
   }
 };
@@ -112,7 +114,7 @@ export const fetchMessages = async () => {
     const response = await axios.get(`${API_BASE_URL}/messages`);
     return response.data;
   } catch (error) {
-    console.error('Error fetching messages:', error);
+    console.error("Error fetching messages:", error);
     throw error;
   }
 };
@@ -125,7 +127,7 @@ export const createPost = async (postData) => {
     postsMock.push(newPost);
     return newPost;
   } catch (error) {
-    console.error('Error creating post:', error);
+    console.error("Error creating post:", error);
     throw error;
   }
 };
@@ -134,10 +136,12 @@ export const createPost = async (postData) => {
 export const fetchComments = async (postId) => {
   try {
     // Filter comments by postId from mock data
-    const filteredComments = commentsMock.filter(comment => comment.postId === postId);
+    const filteredComments = commentsMock.filter(
+      (comment) => comment.postId === postId,
+    );
     return filteredComments;
   } catch (error) {
-    console.error('Error fetching comments:', error);
+    console.error("Error fetching comments:", error);
     throw error;
   }
 };
@@ -150,7 +154,7 @@ export const createComment = async (postId, commentData) => {
     commentsMock.push(newComment);
     return newComment;
   } catch (error) {
-    console.error('Error creating comment:', error);
+    console.error("Error creating comment:", error);
     throw error;
   }
 };
@@ -164,7 +168,7 @@ export const fetchNotifications = async () => {
     const response = await axios.get(`${API_BASE_URL}/notifications`);
     return response.data;
   } catch (error) {
-    console.error('Error fetching notifications:', error);
+    console.error("Error fetching notifications:", error);
     throw error;
   }
 };
@@ -178,7 +182,7 @@ export const fetchSupportData = async () => {
     const response = await axios.get(`${API_BASE_URL}/support`);
     return response.data;
   } catch (error) {
-    console.error('Error fetching support data:', error);
+    console.error("Error fetching support data:", error);
     throw error;
   }
 };
@@ -190,10 +194,13 @@ export const fetchSupportData = async () => {
  */
 export const subscribeToNewsletter = async (subscriptionData) => {
   try {
-    const response = await axios.post(`${API_BASE_URL}/subscribe`, subscriptionData);
+    const response = await axios.post(
+      `${API_BASE_URL}/subscribe`,
+      subscriptionData,
+    );
     return response.data;
   } catch (error) {
-    console.error('Error subscribing to newsletter:', error);
+    console.error("Error subscribing to newsletter:", error);
     throw error;
   }
 };

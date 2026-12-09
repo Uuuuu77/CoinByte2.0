@@ -1,20 +1,20 @@
 // SubscribeForm.jsx
-import { useState } from 'react';
-import axios from 'axios';
-import './SubscribeForm.css';
+import { useState } from "react";
+import { subscribeToNewsletter } from "../../services/api";
+import "./SubscribeForm.css";
 
 const SubscribeForm = () => {
-  const [email, setEmail] = useState('');
-  const [message, setMessage] = useState('');
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await axios.post('https://your-api-base-url.com/api/subscribe', { email });
-      setMessage('Thank you for subscribing!');
-      setEmail('');
+      await subscribeToNewsletter({ email });
+      setMessage("Thank you for subscribing!");
+      setEmail("");
     } catch (error) {
-      setMessage('Failed to subscribe. Please try again.');
+      setMessage("Failed to subscribe. Please try again.");
     }
   };
 
