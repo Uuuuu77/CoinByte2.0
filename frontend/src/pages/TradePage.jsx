@@ -1,13 +1,14 @@
 // TradePage.jsx
-import { useEffect, useState } from 'react';
-import TradeOverview from '../components/Trade/TradeOverview';
-import TradeForm from '../components/Trade/TradeForm';
-import PremiumTradeForm from '../components/Trade/PremiumTradeForm';
-import OrderBook from '../components/Trade/OrderBook';
-import TradeHistory from '../components/Trade/TradeHistory';
-import TradeStats from '../components/Trade/TradeStats';
-import { fetchMarketData, fetchRecentTransactions } from '../services/api'; // Ensure correct import path
-import '../styles/TradePage.css';
+import { useEffect, useState } from "react";
+import TradeOverview from "../components/Trade/TradeOverview";
+import TradeForm from "../components/Trade/TradeForm";
+import PremiumTradeForm from "../components/Trade/PremiumTradeForm";
+import OrderBook from "../components/Trade/OrderBook";
+import TradeHistory from "../components/Trade/TradeHistory";
+import TradeStats from "../components/Trade/TradeStats";
+import DemoNotice from "../components/Common/DemoNotice";
+import { fetchMarketData, fetchRecentTransactions } from "../services/api"; // Ensure correct import path
+import "../styles/TradePage.css";
 
 const TradePage = () => {
   const [marketData, setMarketData] = useState([]);
@@ -19,7 +20,7 @@ const TradePage = () => {
         const data = await fetchMarketData();
         setMarketData(data);
       } catch (error) {
-        console.error('Error fetching market data:', error);
+        console.error("Error fetching market data:", error);
       }
     };
 
@@ -28,7 +29,7 @@ const TradePage = () => {
         const data = await fetchRecentTransactions();
         setTransactions(data);
       } catch (error) {
-        console.error('Error fetching transactions:', error);
+        console.error("Error fetching transactions:", error);
       }
     };
 
@@ -38,6 +39,7 @@ const TradePage = () => {
 
   return (
     <div className="trade-page">
+      <DemoNotice />
       <div className="trade-page-container">
         <h2>Trade Cryptocurrencies and Assets</h2>
       </div>

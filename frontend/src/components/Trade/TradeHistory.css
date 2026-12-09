@@ -12,12 +12,18 @@
   margin-bottom: 1rem;
 }
 
+.trade-history-table-wrap {
+  overflow-x: auto;
+}
+
 .trade-history table {
   width: 100%;
+  min-width: 320px;
   border-collapse: collapse;
 }
 
-.trade-history th, .trade-history td {
+.trade-history th,
+.trade-history td {
   padding: 0.5rem;
   text-align: left;
   border-bottom: 1px solid var(--border-color);
