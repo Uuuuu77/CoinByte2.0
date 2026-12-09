@@ -11,13 +11,13 @@
 }
 
 .how-it-works .split-text {
-  flex: 1;
-  min-width: 300px;
+  flex: 1 1 280px;
+  min-width: 0;
 }
 
 .how-it-works .split-image {
-  flex: 1;
-  min-width: 300px;
+  flex: 1 1 280px;
+  min-width: 0;
   text-align: center;
 }
 
